@@ -1,0 +1,29 @@
+{
+  "name": "ovrcome",
+  "title": "oVRcome — VR Exposure Therapy",
+  "shortDescription": "VR-based exposure therapy for phobias and anxiety. 1,600+ clinicians.",
+  "description": "oVRcome brings clinician-led virtual reality exposure therapy into your doxy.me session. Designed for treating phobias and anxiety disorders, oVRcome delivers immersive exposure scenarios via smartphone — no expensive headset required.\n\nKey Features:\n• AI-driven personalisation engine tailors exposure to each patient\n• Clinician portal to manage clients, build exposure hierarchies, and monitor progress\n• 30+ phobia types supported (heights, spiders, flying, social anxiety, and more)\n• 1,600+ clinicians already onboarded\n• HIPAA-ready design from day one\n\nPricing:\n• Free: 1 active client/month\n• Pro: $69/clinician/month for unlimited clients\n\nBuilt by oVRcome Ltd (New Zealand). Integrated with doxy.me to bring evidence-based VR therapy into telehealth.",
+  "optionalDescription": "Perfect for psychologists, therapists, and counsellors who want to incorporate VR exposure therapy into their telehealth practice. No additional hardware required beyond a smartphone.",
+  "price": 0,
+  "status": "beta",
+  "icon": "https://dylntrnr.github.io/ovrcome-doxyme-app/icon.svg",
+  "source": "https://dylntrnr.github.io/ovrcome-doxyme-app/",
+  "video": null,
+  "sourceCode": "https://github.com/dylntrnr/ovrcome-doxyme-app",
+  "isFake": false,
+  "metadata": {
+    "category": "clinical_tools",
+    "tags": ["vr", "exposure-therapy", "anxiety", "phobias", "mental-health"],
+    "developer": {
+      "name": "oVRcome Ltd",
+      "email": "adam@ovrcome.io",
+      "website": "https://ovrcome.io",
+      "country": "NZ"
+    },
+    "links": {
+      "clinicianPortal": "https://www.ovrcome.io/for-clinicians?utm_source=Doxyme",
+      "terms": "https://www.ovrcome.io/terms-and-conditions",
+      "privacy": "https://www.ovrcome.io/privacy-policy"
+    }
+  }
+}
