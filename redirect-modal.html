@@ -6,7 +6,7 @@
   <title>oVRcome</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: #ffffff; height: 200px; }
+    html, body { background: #ffffff; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       display: flex;
@@ -24,14 +24,14 @@
       justify-content: center;
       gap: 16px;
     }
-    .text { font-size: 16px; color: #374151; line-height: 1.5; }
+    .text { font-size: 18px; color: #111827; line-height: 1.5; }
     .launch-btn {
       display: inline-block;
       background-color: #16a34a;
       color: #ffffff;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 600;
-      padding: 10px 32px;
+      padding: 12px 40px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
@@ -50,17 +50,32 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var appletId = params.get('appletId');
+      var bridgeOrigin = params.get('bridgeOrigin') || '*';
+      var target = bridgeOrigin === '*' ? '*' : bridgeOrigin;
 
+      // 1. Signal ready to doxy.me host (toggles display:none off)
+      window.parent.postMessage({ appletId: appletId, type: 'iframed-runtime:ready' }, target);
+
+      // 2. Report height so host can size the iframe
+      function reportHeight() {
+        var h = document.body.scrollHeight;
+        if (h > 0) {
+          window.parent.postMessage({ appletId: appletId, type: 'iframed-runtime:set-height', payload: h }, target);
+        }
+      }
+      reportHeight();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(reportHeight).observe(document.body);
+      }
+
+      // 3. Launch button
       document.getElementById('launchBtn').addEventListener('click', function () {
         window.open(
           'https://www.ovrcome.io/for-clinicians?utm_source=doxyme&utm_medium=app_store&utm_campaign=prototype_listing',
           '_blank'
         );
         if (appletId) {
-          window.parent.postMessage(
-            { appletId: appletId, type: 'modal-applet:detach' },
-            '*'
-          );
+          window.parent.postMessage({ appletId: appletId, type: 'modal-applet:detach' }, target);
         }
       });
     })();
