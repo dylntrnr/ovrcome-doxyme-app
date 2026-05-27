@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>oVRcome</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      text-align: center;
+      padding: 40px 32px;
+      max-width: 400px;
+      width: 100%;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: contain; }
+    h1 { font-size: 24px; font-weight: 700; color: #111827; margin-bottom: 12px; }
+    p { font-size: 15px; color: #6b7280; line-height: 1.5; margin-bottom: 28px; }
+    .launch-btn {
+      display: inline-block;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+    .launch-btn:hover { background-color: #15803d; }
+    .launch-btn:active { background-color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://dylntrnr.github.io/ovrcome-doxyme-app/icon.svg" alt="oVRcome logo" onerror="this.style.display='none'" />
+    </div>
+    <h1>oVRcome</h1>
+    <p>oVRcome launches in a new tab.</p>
+    <button class="launch-btn" id="launchBtn">Launch</button>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var appletId = params.get('appletId');
+      var bridgeOrigin = params.get('bridgeOrigin') || '*';
+
+      document.getElementById('launchBtn').addEventListener('click', function () {
+        window.open(
+          'https://www.ovrcome.io/for-clinicians?utm_source=doxyme&utm_medium=app_store&utm_campaign=prototype_listing',
+          '_blank'
+        );
+        if (appletId) {
+          window.parent.postMessage(
+            { appletId: appletId, type: 'modal-applet:detach' },
+            bridgeOrigin
+          );
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
